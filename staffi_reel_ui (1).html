@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STAFFI — Your AI Staff</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#15171a;--muted:#747982;--line:#e7e9ed;--accent:#5b5cf0;--accent-soft:#efefff;--green:#18a673;--red:#e45858;--shadow:0 10px 30px rgba(20,24,40,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}button{font:inherit;border:0;cursor:pointer}.app{min-height:100vh}.sidebar{width:238px;background:#fff;border-right:1px solid var(--line);padding:26px 16px;position:fixed;inset:0 auto 0 0;z-index:5}.logo{font-weight:850;font-size:25px;letter-spacing:-1.5px;padding:0 12px}.logo span{color:var(--accent)}.tag{font-size:11px;color:var(--muted);margin:3px 12px 28px}.nav button{width:100%;padding:12px 13px;margin:3px 0;background:transparent;border-radius:11px;text-align:left;color:#5f6368}.nav button:hover{background:#f5f5f8}.nav button.active{background:var(--accent-soft);color:var(--accent);font-weight:700}.nav i{display:inline-block;width:26px;font-style:normal}.bottom{position:absolute;bottom:22px;left:16px;right:16px;padding:14px;border:1px solid var(--line);border-radius:14px;font-size:12px}.bottom b{display:block;margin-bottom:5px}.bottom span{color:var(--green)}.main{margin-left:238px;padding:30px 42px 48px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.hello h1{margin:0;font-size:27px;letter-spacing:-1px}.hello p{margin:7px 0 0;color:var(--muted);font-size:13px}.store{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:#4d5157}.store:hover{border-color:#c9cbd2}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.metric{grid-column:span 4}.recommend{grid-column:span 8}.calendar,.phone,.promo{grid-column:span 4}.wide{grid-column:1/-1}.section-title{font-size:13px;color:#777b81;margin-bottom:16px}.value{font-size:29px;font-weight:800;letter-spacing:-1px}.change{font-size:12px;color:var(--green);font-weight:700;margin-top:6px}.mini{font-size:12px;color:var(--muted);margin-top:8px}.rec-head{display:flex;justify-content:space-between;align-items:center}.pill{font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent);padding:6px 9px;border-radius:999px}.rec h2{font-size:20px;margin:10px 0 8px;letter-spacing:-.6px}.rec p{font-size:13px;line-height:1.7;color:#555a61;margin:0}.evidence{margin:18px 0;background:#f8f8fb;border-radius:12px;padding:13px;font-size:12px}.evidence b{display:block;margin-bottom:7px}.actions{display:flex;gap:8px;flex-wrap:wrap}.action{background:#15171a;color:#fff;border-radius:10px;padding:10px 13px;font-size:12px}.action:hover{opacity:.88}.action.secondary{background:#f0f1f3;color:#444}.calendar .date{font-size:22px;font-weight:800;margin:4px 0}.calendar .event{color:var(--accent);font-weight:700;font-size:13px}.phone .status{display:flex;align-items:center;gap:8px;margin:6px 0 14px}.dot{width:8px;height:8px;background:#b8bcc2;border-radius:50%}.switch{margin-left:auto;width:42px;height:24px;border-radius:99px;background:#ddd;position:relative}.switch.on{background:var(--accent)}.switch:after{content:"";width:18px;height:18px;background:white;border-radius:50%;position:absolute;top:3px;left:3px;transition:.2s}.switch.on:after{left:21px}.phone p,.promo p{font-size:12px;line-height:1.6;color:var(--muted)}.activity{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.activity div{border:1px solid var(--line);border-radius:12px;padding:14px}.activity div:hover{background:#fafafd}.activity b{font-size:13px}.activity span{display:block;font-size:11px;color:var(--muted);margin-top:5px}.page{display:none}.page.active{display:block}.page-title{font-size:24px;margin:0 0 7px}.page-sub{color:var(--muted);font-size:13px;margin:0 0 20px}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{padding:13px 8px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--muted);font-weight:600}.bar{height:10px;background:#eeeef3;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}.call-box{background:#15171a;color:white;border-radius:18px;padding:25px}.call-status{font-size:12px;color:#aaa;margin-bottom:12px}.call-question{font-size:22px;font-weight:750;line-height:1.5}.call-answer{margin-top:18px;padding:15px;background:#292c31;border-radius:12px;color:#ddd;line-height:1.6;font-size:13px;min-height:52px}.call-controls{display:flex;gap:9px;margin-top:18px}.call-controls button{background:white;color:#15171a;border-radius:10px;padding:10px 14px;font-weight:700}.review{padding:17px;border:1px solid var(--line);border-radius:13px;margin-bottom:10px}.review .stars{color:#f4a623}.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(10,12,18,.42);z-index:20;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{background:white;width:min(520px,100%);border-radius:20px;padding:24px;box-shadow:0 20px 70px rgba(0,0,0,.2)}.modal h2{margin:0 0 8px;font-size:20px}.modal p{font-size:13px;line-height:1.7;color:#5d626a}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.select-list button{display:block;width:100%;padding:13px;text-align:left;background:white;border-bottom:1px solid var(--line)}.select-list button:hover{background:#f6f6fb}.toast{position:fixed;right:24px;bottom:24px;background:#17191c;color:#fff;padding:13px 16px;border-radius:12px;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;z-index:50}.toast.show{opacity:1;transform:none}@media(max-width:900px){.sidebar{width:76px;padding:20px 10px}.logo,.tag{font-size:0}.logo:before{content:'S';font-size:24px}.nav button{font-size:0;text-align:center}.nav i{font-size:18px;width:auto}.bottom{display:none}.main{margin-left:76px;padding:24px}.metric,.recommend,.calendar,.phone,.promo{grid-column:1/-1}.activity{grid-template-columns:1fr}.top{align-items:flex-start;gap:15px}}
+
+.reel-modal{width:min(720px,100%);max-height:90vh;overflow:auto}
+.upload-zone{border:1.5px dashed #cfd2da;background:#fafaff;border-radius:16px;padding:30px 20px;text-align:center;transition:.2s}
+.upload-zone.drag{border-color:var(--accent);background:var(--accent-soft)}
+.upload-icon{font-size:30px;margin-bottom:8px}
+.upload-zone h3{margin:0 0 6px;font-size:17px}
+.upload-zone p{margin:0;color:var(--muted);font-size:12px}
+.upload-zone input{display:none}
+.reel-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.duration{display:flex;gap:7px}
+.duration button{background:#f0f1f3;color:#555;padding:9px 12px;border-radius:9px;font-size:12px}
+.duration button.active{background:var(--accent);color:white;font-weight:700}
+.preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}
+.preview-item{position:relative;aspect-ratio:1;border-radius:11px;overflow:hidden;background:#eef0f4;border:1px solid var(--line)}
+.preview-item img{width:100%;height:100%;object-fit:cover}
+.preview-item span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:3px 6px;border-radius:5px}
+.reel-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.reel-setting{border:1px solid var(--line);border-radius:12px;padding:12px}
+.reel-setting b{display:block;font-size:12px;margin-bottom:5px}
+.reel-setting span{font-size:12px;color:var(--muted)}
+.reel-progress{display:none;margin-top:16px}
+.progress-track{height:9px;background:#ececf1;border-radius:99px;overflow:hidden}
+.progress-track i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s}
+.reel-result{display:none;margin-top:16px;padding:15px;border-radius:14px;background:#f7f7fb;border:1px solid var(--line)}
+.reel-result b{font-size:13px}
+@media(max-width:600px){.preview-grid{grid-template-columns:repeat(3,1fr)}.reel-settings{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">ST<span>A</span>FF<span>I</span></div><div class="tag">Your AI Staff</div>
+  <nav class="nav">
+    <button class="active" data-page="home"><i>⌂</i>홈</button>
+    <button data-page="sales"><i>↗</i>매출 분석</button>
+    <button data-page="calls"><i>☎</i>AI 전화</button>
+    <button data-page="reviews"><i>◎</i>리뷰</button>
+    <button data-page="promo"><i>✦</i>홍보</button>
+  </nav>
+  <div class="bottom"><b>STAFFI 상태</b><span>● 모든 시스템 정상</span></div>
+</aside>
+<main class="main">
+  <div class="top"><div class="hello"><h1 id="helloTitle">안녕하세요, 사장님.</h1><p id="helloSub">오늘도 STAFFI가 매장을 먼저 확인했어요.</p></div><button class="store" id="storeBtn">부산대 ○○포차　⌄</button></div>
+
+  <section id="home" class="page active"><section class="grid">
+    <div class="card metric"><div class="section-title">📊 이번 주 매출</div><div class="value">3,200,000원</div><div class="change">▲ 12.3% <span style="color:#8a8e94;font-weight:400">전주 대비</span></div><div class="mini">지난주 2,850,000원</div></div>
+    <div class="card metric"><div class="section-title">👥 예상 방문 증가</div><div class="value">+18%</div><div class="change">기말고사 종료 영향</div><div class="mini">이번 주 금요일 저녁 기준</div></div>
+    <div class="card calendar"><div class="section-title">📚 부산대 학사일정</div><div class="event">기말고사 종료</div><div class="date">D-3</div><div class="mini">시험 종료 후 수요 증가 패턴이 있어요.</div></div>
+    <div class="card recommend"><div class="rec-head"><div class="section-title" style="margin:0">🤖 오늘의 STAFFI</div><span class="pill">HIGH PRIORITY</span></div><div class="rec"><h2>이번 주 금요일 저녁 손님 증가가 예상돼요.</h2><p>최근 시험 종료 후 금요일 매출이 평균보다 높았어요. 이번 주에도 비슷한 패턴이 나타날 가능성이 있습니다.</p><div class="evidence"><b>추천 근거</b>최근 3회 시험 종료 후 금요일 매출 <strong>+18%</strong> · 최근 8주 금요일 평균은 평일보다 <strong>+21%</strong></div><div class="actions"><button class="action" id="actionBtn">추천 행동 보기</button><button class="action secondary" id="reasonBtn">추천 이유 보기</button></div></div></div>
+    <div class="card phone"><div class="section-title">📞 AI 전화응대</div><div class="status"><span class="dot" id="dot"></span><b id="phoneState">OFF</b><button class="switch" id="switch"></button></div><p>바쁜 시간에는 STAFFI가 매장 정보를 바탕으로 전화를 대신 받아드릴 수 있어요.</p><button class="action" id="phoneBtn">AI 전화응대 켜기</button></div>
+    <div class="card promo"><div class="section-title">📣 홍보</div><h3 style="margin:6px 0 8px;font-size:17px">금요일 홍보를 추천해요.</h3><p>수요 증가가 예상되는 시점에 맞춰 홍보 문구와 콘텐츠를 만들 수 있어요.</p><button class="action" id="promoBtn">홍보 콘텐츠 만들기</button></div>
+    <div class="card wide"><div class="section-title">오늘 STAFFI가 확인한 것</div><div class="activity"><div><b>📈 매출</b><span>이번 주 매출 전주 대비 +12.3%</span></div><div><b>📚 학사일정</b><span>기말고사 종료까지 D-3</span></div><div><b>🤖 행동 추천</b><span>인기 메뉴 재료와 피크타임을 미리 확인</span></div></div></div>
+  </section></section>
+
+  <section id="sales" class="page"><h2 class="page-title">매출 분석</h2><p class="page-sub">STAFFI가 매출과 부산대학교 학사일정을 함께 분석합니다.</p><div class="grid"><div class="card metric"><div class="section-title">이번 주</div><div class="value">3,200,000원</div><div class="change">▲ 12.3%</div></div><div class="card metric"><div class="section-title">금요일 평균</div><div class="value">520,000원</div><div class="mini">평일 평균 410,000원</div></div><div class="card metric"><div class="section-title">시험 종료 후</div><div class="value">+18%</div><div class="mini">최근 3회 평균</div></div><div class="card wide"><div class="section-title">최근 8주 매출 추이</div><table class="table"><thead><tr><th>주차</th><th>매출</th><th>전주 대비</th></tr></thead><tbody><tr><td>8주 전</td><td>2,540,000원</td><td>—</td></tr><tr><td>4주 전</td><td>2,870,000원</td><td class="change">+6.1%</td></tr><tr><td>지난주</td><td>2,850,000원</td><td>-2.4%</td></tr><tr><td>이번 주</td><td><b>3,200,000원</b></td><td class="change">+12.3%</td></tr></tbody></table></div></div></section>
+
+  <section id="calls" class="page"><h2 class="page-title">AI 전화응대</h2><p class="page-sub">매장 정보를 확인한 뒤 답변하고, 확인이 필요한 문의는 사장님께 전달합니다.</p><div class="grid"><div class="card wide"><div class="call-box"><div class="call-status" id="callStatus">● AI 전화 Demo 대기 중</div><div class="call-question" id="callQuestion">“오늘 7시에 6명 예약 가능한가요?”</div><div class="call-answer" id="callAnswer">[통화 시작] 버튼을 누르면 STAFFI가 응답합니다.</div><div class="call-controls"><button id="startCall">통화 시작</button><button id="nextCall">다음 문의</button></div></div></div><div class="card wide"><div class="section-title">최근 통화</div><table class="table"><thead><tr><th>시간</th><th>문의</th><th>결과</th></tr></thead><tbody id="callLog"><tr><td>14:32</td><td>오늘 7시 6명 예약 가능 여부</td><td>사장님 확인 필요</td></tr></tbody></table></div></div></section>
+
+  <section id="reviews" class="page"><h2 class="page-title">리뷰 관리</h2><p class="page-sub">AI가 리뷰를 분류하고 답변 초안을 만들어드립니다. 게시 전 사장님이 확인합니다.</p><div class="card"><div class="review"><div class="stars">★★★★★</div><p>음식은 맛있었는데 조금 오래 기다렸어요.</p><button class="action secondary" data-review="1">AI 답변 만들기</button></div><div class="review"><div class="stars">★★★★★</div><p>닭발 진짜 맛있어요. 부산대 오면 또 올게요!</p><button class="action secondary" data-review="2">AI 답변 만들기</button></div></div></section>
+
+  <section id="promo" class="page"><h2 class="page-title">홍보</h2><p class="page-sub">매장 상황에 맞는 홍보 문구와 콘텐츠를 생성합니다.</p><div class="grid"><div class="card wide"><div class="section-title">STAFFI 추천 캠페인</div><h2 style="margin:0 0 8px">금요일 저녁 방문 증가에 맞춘 홍보</h2><p style="color:var(--muted);font-size:13px;line-height:1.7">시험 종료 후 금요일 매출이 최근 3회 평균 +18%였습니다. 오후 5시 홍보를 추천합니다.</p><div class="actions"><button class="action" id="copyPromo">홍보 문구 생성</button><button class="action secondary" id="reelBtn">릴스 제작 시작</button></div><div id="promoResult" style="margin-top:15px"></div></div></div></section>
+</main></div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="reelModal">
+  <div class="modal reel-modal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:15px">
+      <div>
+        <h2 style="margin-bottom:5px">AI 릴스 만들기</h2>
+        <p style="margin:0">메뉴 사진을 올리면 STAFFI가 60초 홍보 영상 구성을 만들어드려요.</p>
+      </div>
+      <button class="action secondary" id="reelClose">닫기</button>
+    </div>
+
+    <div class="upload-zone" id="uploadZone" style="margin-top:18px">
+      <div class="upload-icon">📷</div>
+      <h3>메뉴 사진을 첨부하세요</h3>
+      <p>사진을 여러 장 선택하거나 이곳으로 끌어다 놓으세요.</p>
+      <button class="action" id="selectPhotos" style="margin-top:14px">사진 선택</button>
+      <input id="photoInput" type="file" accept="image/*" multiple>
+    </div>
+
+    <div id="previewGrid" class="preview-grid"></div>
+
+    <div class="reel-toolbar">
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px">영상 길이</div>
+        <div class="duration">
+          <button data-duration="15">15초</button>
+          <button data-duration="30">30초</button>
+          <button class="active" data-duration="60">60초</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reel-settings">
+      <div class="reel-setting"><b>🎯 홍보 목적</b><span>금요일 저녁 방문 유도</span></div>
+      <div class="reel-setting"><b>📱 영상 비율</b><span>9:16 세로형</span></div>
+      <div class="reel-setting"><b>📝 AI 자막</b><span>한국어 / 최대 2줄</span></div>
+      <div class="reel-setting"><b>🎵 분위기</b><span>맛집 · 활기찬 분위기</span></div>
+    </div>
+
+    <div class="reel-progress" id="reelProgress">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px">
+        <b>STAFFI가 영상을 구성하고 있어요</b><span id="progressText">0%</span>
+      </div>
+      <div class="progress-track"><i id="progressBar"></i></div>
+      <div id="progressStep" style="font-size:11px;color:var(--muted);margin-top:7px">사진 분석 중...</div>
+    </div>
+
+    <div class="reel-result" id="reelResult">
+      <b>✓ 60초 홍보 영상 구성 완료</b>
+      <p style="margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.6">
+        오프닝 → 대표 메뉴 소개 → 매장 분위기 → 금요일 방문 유도 → 위치/CTA 순서로 구성했어요.
+      </p>
+      <button class="action" id="previewReel" style="margin-top:10px">영상 미리보기</button>
+    </div>
+
+    <div class="modal-actions">
+      <button class="action secondary" id="reelCancel">취소</button>
+      <button class="action" id="generateReel">AI 릴스 만들기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal"><div class="modal"><h2 id="modalTitle">STAFFI</h2><p id="modalText"></p><div class="modal-actions"><button class="action secondary" id="modalClose">닫기</button><button class="action" id="modalConfirm">확인</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s);const $$=s=>document.querySelectorAll(s);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(window._toast);window._toast=setTimeout(()=>e.classList.remove('show'),1800)}
+function openModal(title,text,confirm){$('#modalTitle').textContent=title;$('#modalText').textContent=text;$('#modal').classList.add('show');$('#modalConfirm').onclick=()=>{if(confirm)confirm();$('#modal').classList.remove('show')};}
+$('#modalClose').onclick=()=>$('#modal').classList.remove('show');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};
+function showPage(id){$$('.page').forEach(p=>p.classList.remove('active'));$('#'+id).classList.add('active');$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const names={home:['안녕하세요, 사장님.','오늘도 STAFFI가 매장을 먼저 확인했어요.'],sales:['매출을 분석했어요.','매출과 학사일정을 함께 보고 있습니다.'],calls:['AI가 전화를 대신 받을게요.','매장 정보 기반으로 안전하게 응대합니다.'],reviews:['리뷰도 제가 정리할게요.','답변은 사장님 확인 후 게시합니다.'],promo:['홍보도 제가 도와드릴게요.','매장 상황에 맞는 콘텐츠를 만들어보세요.']};$('#helloTitle').textContent=names[id][0];$('#helloSub').textContent=names[id][1]}
+$$('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+let phoneOn=false;function togglePhone(){phoneOn=!phoneOn;$('#switch').classList.toggle('on',phoneOn);$('#phoneState').textContent=phoneOn?'ON':'OFF';$('#dot').style.background=phoneOn?'var(--green)':'#b8bcc2';$('#phoneBtn').textContent=phoneOn?'AI 전화응대 끄기':'AI 전화응대 켜기';toast(phoneOn?'AI 전화응대를 켰어요.':'AI 전화응대를 껐어요.')}
+$('#switch').onclick=togglePhone;$('#phoneBtn').onclick=togglePhone;
+$('#actionBtn').onclick=()=>openModal('추천 행동','① 인기 메뉴 재료 재고 확인\n② 금요일 피크타임 직원 배치 확인\n③ 오후 5시 홍보 시작','');
+$('#reasonBtn').onclick=()=>openModal('추천 이유','최근 3회 시험 종료 후 금요일 매출이 평균 +18%였고, 최근 8주 금요일 평균 매출이 평일보다 +21% 높았습니다.');
+$('#promoBtn').onclick=()=>showPage('promo');
+$('#storeBtn').onclick=()=>openModal('매장 선택','현재 데모 매장은 부산대 ○○포차입니다. 실제 서비스에서는 여러 매장을 선택할 수 있습니다.');
+$('#startCall').onclick=()=>{showPage('calls');$('#callStatus').textContent='● 통화 연결됨';$('#callAnswer').textContent='“예약 가능 여부를 확인해볼게요. 잠시만 기다려주세요.”\n\n→ 예약 DB 확인 → 사장님 확인 필요로 전달';toast('AI 전화 Demo가 시작됐어요.')};
+$('#nextCall').onclick=()=>{const q=['“오늘 몇 시까지 영업해요?”','“포장도 가능한가요?”','“주차할 수 있나요?”'];const n=Math.floor(Math.random()*q.length);$('#callQuestion').textContent=q[n];$('#callAnswer').textContent='[대기] 통화 시작을 눌러 STAFFI가 답변합니다.'};
+$$('[data-review]').forEach(b=>b.onclick=()=>{b.textContent='답변 생성 완료';b.disabled=true;toast('AI 답변 초안을 만들었어요.')});
+$('#copyPromo').onclick=()=>{$('#promoResult').innerHTML='<div class="evidence"><b>생성된 홍보 문구</b>시험 끝났다면 오늘은 닭발 어떠세요? 🍗<br>부산대 ○○포차에서 금요일 저녁을 즐겨보세요.<br><br><button class="action" id="copyText">문구 복사</button></div>';$('#copyText').onclick=()=>{navigator.clipboard?.writeText('시험 끝났다면 오늘은 닭발 어떠세요? 🍗 부산대 ○○포차에서 금요일 저녁을 즐겨보세요.');toast('홍보 문구를 복사했어요.')}};
+
+const reelModal=$('#reelModal'), photoInput=$('#photoInput'), previewGrid=$('#previewGrid'), uploadZone=$('#uploadZone');
+const reelProgress=$('#reelProgress'), progressBar=$('#progressBar'), progressText=$('#progressText'), progressStep=$('#progressStep'), reelResult=$('#reelResult');
+let reelFiles=[], reelDuration=60;
+
+function openReelModal(){
+  reelModal.classList.add('show');
+  reelProgress.style.display='none';
+  reelResult.style.display='none';
+  progressBar.style.width='0%';
+  progressText.textContent='0%';
+  progressStep.textContent='사진 분석 중...';
+}
+function closeReelModal(){reelModal.classList.remove('show')}
+$('#reelBtn').onclick=openReelModal;
+$('#reelClose').onclick=closeReelModal;
+$('#reelCancel').onclick=closeReelModal;
+reelModal.onclick=e=>{if(e.target===reelModal)closeReelModal()};
+$('#selectPhotos').onclick=()=>photoInput.click();
+
+function renderPhotos(){
+  previewGrid.innerHTML='';
+  reelFiles.forEach((file,i)=>{
+    const url=URL.createObjectURL(file);
+    const item=document.createElement('div');
+    item.className='preview-item';
+    item.innerHTML=`<img src="${url}" alt=""><span>${i+1}</span>`;
+    previewGrid.appendChild(item);
+  });
+}
+function addFiles(files){
+  reelFiles=[...reelFiles,...Array.from(files).filter(f=>f.type.startsWith('image/'))].slice(0,10);
+  renderPhotos();
+  if(reelFiles.length) toast(`${reelFiles.length}장의 사진을 첨부했어요.`);
+}
+photoInput.onchange=e=>addFiles(e.target.files);
+['dragenter','dragover'].forEach(ev=>uploadZone.addEventListener(ev,e=>{e.preventDefault();uploadZone.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>uploadZone.addEventListener(ev,e=>{e.preventDefault();uploadZone.classList.remove('drag')}));
+uploadZone.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+
+$$('[data-duration]').forEach(b=>b.onclick=()=>{
+  $$('[data-duration]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  reelDuration=Number(b.dataset.duration);
+});
+
+$('#generateReel').onclick=()=>{
+  if(!reelFiles.length){
+    toast('먼저 메뉴 사진을 1장 이상 첨부해주세요.');
+    return;
+  }
+  reelProgress.style.display='block';
+  reelResult.style.display='none';
+  $('#generateReel').disabled=true;
+  const steps=['사진 분석 중...','홍보 대본 작성 중...','장면 순서 구성 중...','자막과 음악 설정 중...','릴스 미리보기 준비 중...'];
+  let p=0, step=0;
+  const timer=setInterval(()=>{
+    p=Math.min(100,p+20);
+    progressBar.style.width=p+'%';
+    progressText.textContent=p+'%';
+    progressStep.textContent=steps[Math.min(step,steps.length-1)];
+    step++;
+    if(p>=100){
+      clearInterval(timer);
+      reelResult.style.display='block';
+      $('#generateReel').disabled=false;
+      toast(`${reelDuration}초 릴스 구성이 완료됐어요.`);
+    }
+  },650);
+};
+
+$('#previewReel').onclick=()=>{
+  openModal('릴스 미리보기',`STAFFI가 ${reelDuration}초 세로형 홍보 영상을 구성했어요.\n\n① 대표 메뉴 오프닝\n② 메뉴 특징\n③ 매장 분위기\n④ 금요일 방문 유도\n⑤ 위치 + CTA\n\n실제 MVP에서는 이 단계에서 FFmpeg로 MP4를 생성합니다.`);
+};
+
+</script></body></html>
